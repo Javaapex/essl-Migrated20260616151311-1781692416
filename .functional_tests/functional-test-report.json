@@ -1,0 +1,377 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/attendance/fetch",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "POST",
+        "path": "/api/attendance/send-email",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/history",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/send-email-html",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/send-weekly-email-html",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      },
+      {
+        "method": "GET",
+        "path": "/api/attendance/weekly-preview",
+        "source_file": "AttendanceController.java",
+        "controller": "AttendanceController"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "html"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 58783,
+      "baseUrl": "http://localhost:58783"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 7,
+      "uiRoutesDetected": 1,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 7 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+    },
+    "tests": [
+      {
+        "name": "Verify / renders with title Sorim Technologies - Attendance Report and expected content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "assert_title",
+            "title": "Sorim Technologies - Attendance Report"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "#sendBtn"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "#date"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "#type"
+          },
+          {
+            "type": "assert_date_default",
+            "locator": "#date"
+          },
+          {
+            "type": "assert_value",
+            "locator": "#type",
+            "value": "daily"
+          },
+          {
+            "type": "select_option",
+            "locator": "#type",
+            "value": "weekly"
+          },
+          {
+            "type": "assert_value",
+            "locator": "#type",
+            "value": "weekly"
+          },
+          {
+            "type": "select_option",
+            "locator": "#type",
+            "value": "daily"
+          },
+          {
+            "type": "assert_value",
+            "locator": "#type",
+            "value": "daily"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "table"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "th:has-text(\"Date\")"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "th:has-text(\"Type\")"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "th:has-text(\"Summary\")"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "th:has-text(\"Status\")"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "#pagination"
+          },
+          {
+            "type": "fill",
+            "locator": "#date",
+            "value": ""
+          },
+          {
+            "type": "click",
+            "locator": "#sendBtn"
+          },
+          {
+            "type": "wait_for_dialog"
+          },
+          {
+            "type": "fill",
+            "locator": "#date",
+            "value": "2026-06-17"
+          },
+          {
+            "type": "click",
+            "locator": "#sendBtn"
+          },
+          {
+            "type": "wait_for_visibility",
+            "locator": "#confirmModal"
+          },
+          {
+            "type": "click",
+            "locator": "#closeModal"
+          },
+          {
+            "type": "wait_for_hidden",
+            "locator": "#confirmModal"
+          },
+          {
+            "type": "click",
+            "locator": "#sendBtn"
+          },
+          {
+            "type": "wait_for_visibility",
+            "locator": "#confirmModal"
+          },
+          {
+            "type": "click",
+            "locator": "#confirmSend"
+          },
+          {
+            "type": "wait_for_visibility",
+            "locator": "#loadingModal"
+          },
+          {
+            "type": "wait_for_hidden",
+            "locator": "#loadingModal"
+          },
+          {
+            "type": "wait_for_visibility",
+            "locator": "#successModal"
+          },
+          {
+            "type": "click",
+            "locator": "#closeSuccess"
+          },
+          {
+            "type": "wait_for_hidden",
+            "locator": "#successModal"
+          }
+        ],
+        "_spa_js": {
+          "api_endpoints": [
+            {
+              "method": "GET",
+              "url_pattern": "${API_BASE}/history"
+            }
+          ],
+          "element_ids": [
+            "confirmModal",
+            "successModal",
+            "sendBtn",
+            "confirmSend",
+            "closeModal",
+            "closeSuccess",
+            "date",
+            "type",
+            "pagination",
+            "currentTime",
+            "attendanceTable tbody"
+          ],
+          "modal_ids": [
+            "successModal",
+            "confirmModal",
+            "loadingModal"
+          ],
+          "event_map": {
+            "sendBtn:click": "sendBtn click handler",
+            "confirmSend:click": "confirmSend click handler",
+            "closeModal:click": "closeModal click handler",
+            "closeSuccess:click": "closeSuccess click handler"
+          },
+          "has_pagination": true,
+          "page_size": 5,
+          "table_id": null,
+          "api_base_var": "/api/attendance",
+          "state_vars": {},
+          "has_modal_flow": true,
+          "form_element_ids": []
+        }
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/mocks/historyData.js",
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=54184",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:54184",
+    "containerBaseUrl": "http://host.docker.internal:54184",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (static_file_server server on http://localhost:58783): 1 tests run, 0 passed, 1 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 58783,
+      "baseUrl": "http://localhost:58783",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\migration_job_copies\\e10c80f7ed914c58971546823af96d56-original\\src\\main\\resources\\static",
+      "message": "Static file server started on port 58783 serving src\\main\\resources\\static"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 34.016,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"1\" failures=\"0\" skipped=\"0\" errors=\"1\" time=\"32.689918\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-06-17T10:32:59.197Z\" hostname=\"chromium\" tests=\"1\" failures=\"0\" skipped=\"0\" time=\"30.238\" errors=\"1\">\n<testcase name=\"Verify / renders with title Sorim Technologies - Attendance Report and expected content \u203a page content renders with expected elements\" classname=\"functional.spec.ts\" time=\"30.238\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"Test timeout of 30000ms exceeded while running &quot;beforeEach&quot; hook.\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:17:7 \u203a Verify / renders with title Sorim Technologies - Attendance Report and expected content \u203a page content renders with expected elements \n\n    Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n       5 |\n       6 | test.describe('Verify / renders with title Sorim Technologies - Attendance Report and expected content', () => {\n    >  7 |   test.beforeEach(async ({ page }) => {\n         |        ^\n       8 |   await page.route('/api/attendance/history', async (route) => {\n       9 |   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(emptyHistory) });\n      10 | });\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:7:8\n\n    Error: page.goto: Test timeout of 30000ms exceeded.\n    Call log:\n      - navigating to \"http://localhost:58783/\", waiting until \"load\"\n\n\n      12 |   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ message: 'Mocked' }) });\n      13 | });\n    > 14 |     await page.goto(`${baseUrl}/`);\n         |                ^\n      15 |   });\n      16 |\n      17 |   test('page content renders with expected elements', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:14:16\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "     ^\n      15 |   });\n      16 |\n      17 |   test('page content renders with expected elements', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:14:16\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      }
+    ],
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:58783",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "message": "External validation (static_file_server server on http://localhost:58783): 1 tests run, 0 passed, 1 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 34.016,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"1\" failures=\"0\" skipped=\"0\" errors=\"1\" time=\"32.689918\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-06-17T10:32:59.197Z\" hostname=\"chromium\" tests=\"1\" failures=\"0\" skipped=\"0\" time=\"30.238\" errors=\"1\">\n<testcase name=\"Verify / renders with title Sorim Technologies - Attendance Report and expected content \u203a page content renders with expected elements\" classname=\"functional.spec.ts\" time=\"30.238\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"Test timeout of 30000ms exceeded while running &quot;beforeEach&quot; hook.\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:17:7 \u203a Verify / renders with title Sorim Technologies - Attendance Report and expected content \u203a page content renders with expected elements \n\n    Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n       5 |\n       6 | test.describe('Verify / renders with title Sorim Technologies - Attendance Report and expected content', () => {\n    >  7 |   test.beforeEach(async ({ page }) => {\n         |        ^\n       8 |   await page.route('/api/attendance/history', async (route) => {\n       9 |   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(emptyHistory) });\n      10 | });\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:7:8\n\n    Error: page.goto: Test timeout of 30000ms exceeded.\n    Call log:\n      - navigating to \"http://localhost:58783/\", waiting until \"load\"\n\n\n      12 |   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ message: 'Mocked' }) });\n      13 | });\n    > 14 |     await page.goto(`${baseUrl}/`);\n         |                ^\n      15 |   });\n      16 |\n      17 |   test('page content renders with expected elements', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:14:16\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "     ^\n      15 |   });\n      16 |\n      17 |   test('page content renders with expected elements', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\322105c4-a7a3-4fdd-bed6-c240131f61e4\\tests-20260617-103114-efd99f97\\.functional_tests\\playwright\\functional.spec.ts:14:16\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-renders--33e81-ders-with-expected-elements-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      }
+    ]
+  }
+}

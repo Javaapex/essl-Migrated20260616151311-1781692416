@@ -1,0 +1,199 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 7,
+    "uiRoutesDetected": 1,
+    "pagesAnalyzed": 1,
+    "message": "Generated from deep source analysis: 7 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "Verify / renders with title Sorim Technologies - Attendance Report and expected content",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "assert_title",
+          "title": "Sorim Technologies - Attendance Report"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "#sendBtn"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "#date"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "#type"
+        },
+        {
+          "type": "assert_date_default",
+          "locator": "#date"
+        },
+        {
+          "type": "assert_value",
+          "locator": "#type",
+          "value": "daily"
+        },
+        {
+          "type": "select_option",
+          "locator": "#type",
+          "value": "weekly"
+        },
+        {
+          "type": "assert_value",
+          "locator": "#type",
+          "value": "weekly"
+        },
+        {
+          "type": "select_option",
+          "locator": "#type",
+          "value": "daily"
+        },
+        {
+          "type": "assert_value",
+          "locator": "#type",
+          "value": "daily"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "table"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "th:has-text(\"Date\")"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "th:has-text(\"Type\")"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "th:has-text(\"Summary\")"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "th:has-text(\"Status\")"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "#pagination"
+        },
+        {
+          "type": "fill",
+          "locator": "#date",
+          "value": ""
+        },
+        {
+          "type": "click",
+          "locator": "#sendBtn"
+        },
+        {
+          "type": "wait_for_dialog"
+        },
+        {
+          "type": "fill",
+          "locator": "#date",
+          "value": "2026-06-17"
+        },
+        {
+          "type": "click",
+          "locator": "#sendBtn"
+        },
+        {
+          "type": "wait_for_visibility",
+          "locator": "#confirmModal"
+        },
+        {
+          "type": "click",
+          "locator": "#closeModal"
+        },
+        {
+          "type": "wait_for_hidden",
+          "locator": "#confirmModal"
+        },
+        {
+          "type": "click",
+          "locator": "#sendBtn"
+        },
+        {
+          "type": "wait_for_visibility",
+          "locator": "#confirmModal"
+        },
+        {
+          "type": "click",
+          "locator": "#confirmSend"
+        },
+        {
+          "type": "wait_for_visibility",
+          "locator": "#loadingModal"
+        },
+        {
+          "type": "wait_for_hidden",
+          "locator": "#loadingModal"
+        },
+        {
+          "type": "wait_for_visibility",
+          "locator": "#successModal"
+        },
+        {
+          "type": "click",
+          "locator": "#closeSuccess"
+        },
+        {
+          "type": "wait_for_hidden",
+          "locator": "#successModal"
+        }
+      ],
+      "_spa_js": {
+        "api_endpoints": [
+          {
+            "method": "GET",
+            "url_pattern": "${API_BASE}/history"
+          }
+        ],
+        "element_ids": [
+          "confirmModal",
+          "successModal",
+          "sendBtn",
+          "confirmSend",
+          "closeModal",
+          "closeSuccess",
+          "date",
+          "type",
+          "pagination",
+          "currentTime",
+          "attendanceTable tbody"
+        ],
+        "modal_ids": [
+          "successModal",
+          "confirmModal",
+          "loadingModal"
+        ],
+        "event_map": {
+          "sendBtn:click": "sendBtn click handler",
+          "confirmSend:click": "confirmSend click handler",
+          "closeModal:click": "closeModal click handler",
+          "closeSuccess:click": "closeSuccess click handler"
+        },
+        "has_pagination": true,
+        "page_size": 5,
+        "table_id": null,
+        "api_base_var": "/api/attendance",
+        "state_vars": {},
+        "has_modal_flow": true,
+        "form_element_ids": []
+      }
+    }
+  ]
+}
